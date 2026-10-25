@@ -1,10 +1,49 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/techygeekshome/BlueskySaver/main/icons/icon128.png" alt="Bluesky Saver logo" width="96" height="96">
+
 # Bluesky Saver: Download Bluesky Images and Videos
+
+**Save every picture and video from a Bluesky profile, post or feed in one ZIP, full size, videos as MP4. Free, no tracking.**
+
+[![Version](https://img.shields.io/github/v/release/techygeekshome/BlueskySaver?label=version&color=4c9bff)](https://github.com/techygeekshome/BlueskySaver/releases)
+[![Platform](https://img.shields.io/badge/browser-Chrome%20%7C%20Edge%20%7C%20Firefox-0078d4)](#%EF%B8%8F-download--install)
+[![License](https://img.shields.io/badge/license-GPL--3.0-3fb950)](LICENSE)
+[![Made by TechyGeeksHome](https://img.shields.io/badge/made%20by-TechyGeeksHome-b191f2)](https://techygeekshome.info)
+[![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-ff5e5b)](https://ko-fi.com/techygeekshome)
+
+[Download](#%EF%B8%8F-download--install) · [Features](#-what-it-does) · [Privacy](#-privacy) · [Full guide](https://techygeekshome.info/browser-extensions/bluesky-saver/) · [License](#-license)
+
+</div>
+
+---
+
+## 🎬 See it in action
+
+[![Bluesky Saver demo video](https://img.youtube.com/vi/eV1tTNAQqZk/maxresdefault.jpg)](https://www.youtube.com/watch?v=eV1tTNAQqZk)
+
+---
 
 Save every picture and video from a Bluesky profile, a post, a feed or a list in one go. Pictures come down at full size and videos as normal MP4 files with sound, all in a single ZIP file.
 
-**Download and full guide:** https://techygeekshome.info/browser-extensions/bluesky-saver/
+The full guide, with every step explained, is on [TechyGeeksHome](https://techygeekshome.info/browser-extensions/bluesky-saver/).
 
-## What it does
+## 📸 Screenshots
+
+<p float="left">
+  <img src="https://raw.githubusercontent.com/techygeekshome/BlueskySaver/main/screenshots/bluesky-saver-downloaded.jpg" width="49%" />
+  <img src="https://raw.githubusercontent.com/techygeekshome/BlueskySaver/main/screenshots/bluesky-saver-profile.jpg" width="49%" />
+</p>
+<p float="left">
+  <img src="https://raw.githubusercontent.com/techygeekshome/BlueskySaver/main/screenshots/bluesky-saver-reading.jpg" width="49%" />
+  <img src="https://raw.githubusercontent.com/techygeekshome/BlueskySaver/main/screenshots/bluesky-saver-results.jpg" width="49%" />
+</p>
+<p float="left">
+  <img src="https://raw.githubusercontent.com/techygeekshome/BlueskySaver/main/screenshots/bluesky-saver-saving.jpg" width="49%" />
+  <img src="https://raw.githubusercontent.com/techygeekshome/BlueskySaver/main/screenshots/bluesky-saver-videos.jpg" width="49%" />
+</p>
+
+## ✨ What it does
 
 - **Profiles, posts, feeds and lists.** Open a profile and Bluesky Saver reads every post with pictures or videos. Open a post to save just that post (plus the author's own replies in the thread), or open a custom feed or a list to save what is in it.
 - **Full-size pictures**, in the format they were posted in (JPEG or PNG).
@@ -14,13 +53,13 @@ Save every picture and video from a Bluesky profile, a post, a feed or a list in
 - **One ZIP download**, with the account name and date in every file name (`handle_date_postid_n.jpg`), plus an optional CSV of post text and alt text.
 - **Optional original files**: tick *Original files* to fetch the exact file that was uploaded, from the poster's own Bluesky server.
 
-## What it won't do
+## 🚫 What it won't do
 
 - **Private or blocked content.** Bluesky Saver uses Bluesky's public API, so it only sees what anyone can see without signing in. Posts from accounts that hide from signed-out people are left out.
 - **Links to other sites** (YouTube, GIF sites and so on) are not downloaded.
 - **Likes and bookmarks** are not supported: open a profile, post, feed or list.
 
-## Install
+## ⬇️ Download & install
 
 Pick the download for your browser from the [latest release](https://github.com/techygeekshome/BlueskySaver/releases/latest).
 
@@ -50,14 +89,14 @@ Firefox removes temporary add-ons when it closes. In Firefox, the first time you
 
 The code in this repo is the Chromium version. `manifest.firefox.json` is the Firefox manifest. Run `./build.sh` to make every package in `dist/`.
 
-## Use
+## 🧭 How to use
 
 1. Open a Bluesky profile, post, feed or list on bsky.app.
 2. Click the Bluesky Saver icon. A results tab opens and fills up as it reads the posts.
 3. Pick how many posts to read, whether to include reposts, and tick or untick anything you want.
 4. Click **Download ZIP**, or **Save this video** to save one video on its own.
 
-## How it works
+## ⚙️ How it works
 
 - `background.js` reads the bsky.app address you are on (profile, post, feed or list) when you click the icon.
 - `site.js` asks Bluesky's public API (`public.api.bsky.app`) for the posts: `getAuthorFeed` for a profile, `getPostThread` for a post, `getFeed` for a custom feed and `getListFeed` for a list. It reads every page, a quarter of a second apart, and backs off if Bluesky asks it to slow down.
@@ -65,12 +104,32 @@ The code in this repo is the Chromium version. `manifest.firefox.json` is the Fi
 - `streams.js` reads the video playlist on `video.bsky.app`, picks the best quality and downloads the pieces. `mp4.js` joins them into one normal MP4, after converting the `.ts` pieces with [mux.js](https://github.com/videojs/mux.js) (Apache-2.0, `lib-mux-mp4.js`).
 - `results.js` shows the grid, removes duplicates and builds the ZIP in your browser (`zip.js`).
 
-## Privacy
+## 🔒 Privacy
 
 Bluesky Saver talks only to Bluesky: bsky.app, its public API, its image server and its video servers. With *Original files* ticked it also asks the poster's own Bluesky server (found through Bluesky's public directory) for the uploaded file. It doesn't use your Bluesky sign-in, has no account, no analytics and sends nothing anywhere else. The only things it stores are your settings and the current download list, on your own computer.
 
-## Licence
+## ☕ Support
+
+Bluesky Saver is free and always will be. If it saved you some time, you can [buy us a coffee on Ko-fi](https://ko-fi.com/techygeekshome). Welcome, but never expected.
+
+## 🐛 Support & contributing
+
+Found a bug or have a request? [Open an issue](https://github.com/techygeekshome/BlueskySaver/issues) or [get in touch](https://techygeekshome.info/contact/). Pull requests are welcome.
+
+## 📄 License
 
 GPL-3.0. Free for everyone, including commercial use. `lib-mux-mp4.js` is mux.js by Brightcove, under the Apache-2.0 licence (`LICENSE-mux.js.txt`).
 
 Bluesky Saver is an independent tool made by [TechyGeeksHome](https://techygeekshome.info). It is not affiliated with, endorsed by or connected to Bluesky Social PBC. The pictures and videos you save still belong to the people who posted them. Only save what you have the right to keep.
+
+© 2026 TechyGeeksHome.
+
+---
+
+<div align="center">
+
+Made with ❤️ by [**TechyGeeksHome**](https://techygeekshome.info)
+
+[Website](https://techygeekshome.info) · [YouTube](https://www.youtube.com/channel/UCtEuFj1SMLiuRoucD1hv8dA) · [X](https://x.com/TechyGeeks1) · [Instagram](https://www.instagram.com/andrewarmstrongtgh/)
+
+</div>
