@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Bluesky Saver: Download Bluesky Images and Videos",
   "short_name": "Bluesky Saver",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Save every picture and video from a Bluesky profile, post or feed in one ZIP, full size, videos as MP4. Free, no tracking.",
   "permissions": [
     "downloads",

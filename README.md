@@ -108,6 +108,8 @@ The code in this repo is the Chromium version. `manifest.firefox.json` is the Fi
 
 Bluesky Saver talks only to Bluesky: bsky.app, its public API, its image server and its video servers. With *Original files* ticked it also asks the poster's own Bluesky server (found through Bluesky's public directory) for the uploaded file. It doesn't use your Bluesky sign-in, has no account, no analytics and sends nothing anywhere else. The only things it stores are your settings and the current download list, on your own computer.
 
+Guides and See what's new are links to our website. They are built in, and a page opens only when you click one. The link says which extension it came from, so we can count visits. It says nothing about you, and the extension itself sends nothing to us.
+
 ## ☕ Support
 
 Bluesky Saver is free and always will be. If it saved you some time, you can [buy us a coffee on Ko-fi](https://ko-fi.com/techygeekshome). Welcome, but never expected.

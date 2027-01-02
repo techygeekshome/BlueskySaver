@@ -6,7 +6,7 @@
 #   BlueskySaver-firefox.zip  Firefox package (Firefox manifest, files at the root)
 set -euo pipefail
 cd "$(dirname "$0")"
-FILES="background.js hostmap.js site.js results.html results.css results.js streams.js mp4.js zip.js lib-mux-mp4.js LICENSE-mux.js.txt icons"
+FILES="links.js background.js hostmap.js site.js results.html results.css results.js streams.js mp4.js zip.js lib-mux-mp4.js LICENSE-mux.js.txt icons"
 OUT=dist; TMP=$(mktemp -d)
 mkdir -p "$OUT"
 rm -f "$OUT"/BlueskySaver*.zip
